@@ -1,0 +1,26 @@
+$kind: http-request
+name: 'Submit manual alert'
+method: POST
+url: '{{base_url}}/alerts/manual'
+order: 2000
+headers:
+  - key: 'Content-Type'
+    value: 'application/json'
+body:
+  type: json
+  content: |-
+    {
+      "serviceId": "{{service_id}}",
+      "title": "Manual alert: elevated latency",
+      "description": "Reported by on-call",
+      "source": "Manual Console",
+      "environment": "PRODUCTION",
+      "severity": "HIGH"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      const json = pm.response.json();
+      const a = json && json.data && (json.data.alert || json.data);
+      if (a && (a._id || a.id)) pm.collectionVariables.set('alert_id', a._id || a.id);

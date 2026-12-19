@@ -1,0 +1,37 @@
+$kind: http-request
+name: 'Create escalation policy'
+method: POST
+url: '{{base_url}}/escalation-policies'
+order: 2000
+headers:
+  - key: 'Content-Type'
+    value: 'application/json'
+body:
+  type: json
+  content: |-
+    {
+      "name": "Critical production escalation",
+      "description": "Escalate unacknowledged P1/P2 incidents",
+      "serviceId": null,
+      "environment": "PRODUCTION",
+      "priorities": [
+        "P1",
+        "P2"
+      ],
+      "ackTimeoutMinutes": 15,
+      "levels": [
+        {
+          "level": 1,
+          "delayMinutes": 0,
+          "targetUserIds": [
+            "{{user_id}}"
+          ]
+        },
+        {
+          "level": 2,
+          "delayMinutes": 15,
+          "targetRole": "MANAGER"
+        }
+      ],
+      "isActive": true
+    }

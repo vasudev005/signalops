@@ -1,0 +1,12 @@
+$kind: http-request
+name: 'List escalation policies'
+method: GET
+url: '{{base_url}}/escalation-policies'
+order: 1000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      const json = pm.response.json();
+      const items = json && json.data && (json.data.items || json.data.policies || json.data);
+      if (Array.isArray(items) && items[0] && (items[0]._id || items[0].id)) pm.collectionVariables.set('policy_id', items[0]._id || items[0].id);

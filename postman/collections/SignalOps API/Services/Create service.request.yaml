@@ -1,0 +1,29 @@
+$kind: http-request
+name: 'Create service'
+method: POST
+url: '{{base_url}}/services'
+order: 2000
+headers:
+  - key: 'Content-Type'
+    value: 'application/json'
+body:
+  type: json
+  content: |-
+    {
+      "name": "payments-api",
+      "description": "Payments processing service",
+      "environment": "PRODUCTION",
+      "criticality": "HIGH",
+      "ownerId": null
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      const json = pm.response.json();
+      if (json && json.data) {
+        const svc = json.data.service || json.data;
+        if (svc._id || svc.id) pm.collectionVariables.set('service_id', svc._id || svc.id);
+        const key = json.data.ingestKey || json.data.apiKey || svc.ingestKey;
+        if (key) pm.collectionVariables.set('service_api_key', key);
+      }

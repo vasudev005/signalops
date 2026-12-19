@@ -1,0 +1,8 @@
+$kind: http-request
+name: 'Delete service'
+method: DELETE
+url: '{{base_url}}/services/:id'
+order: 5000
+pathVariables:
+  - key: id
+    value: '{{service_id}}'

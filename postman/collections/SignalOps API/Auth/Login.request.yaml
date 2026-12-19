@@ -1,0 +1,24 @@
+$kind: http-request
+name: 'Login'
+method: POST
+url: '{{base_url}}/auth/login'
+order: 3000
+headers:
+  - key: 'Content-Type'
+    value: 'application/json'
+body:
+  type: json
+  content: |-
+    {
+      "email": "admin@example.com",
+      "password": "ChangeMe#12345"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Login succeeds', () => pm.response.to.have.status(200));
+      const json = pm.response.json();
+      if (json && json.data && json.data.csrfToken) {
+        pm.collectionVariables.set('csrf_token', json.data.csrfToken);
+      }

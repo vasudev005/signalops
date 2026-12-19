@@ -1,0 +1,5 @@
+$kind: http-request
+name: 'Get dashboard trends'
+method: GET
+url: '{{base_url}}/dashboard/trends'
+order: 2000

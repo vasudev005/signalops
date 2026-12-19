@@ -1,0 +1,47 @@
+$kind: http-request
+name: 'List incidents'
+method: GET
+url: '{{base_url}}/incidents?page=1&limit=20'
+order: 1000
+queryParams:
+  - key: serviceId
+    value: ''
+    disabled: true
+  - key: assignedTo
+    value: ''
+    disabled: true
+  - key: environment
+    value: 'PRODUCTION'
+    disabled: true
+  - key: severity
+    value: 'CRITICAL'
+    disabled: true
+  - key: priority
+    value: 'P1'
+    disabled: true
+  - key: status
+    value: 'OPEN'
+    disabled: true
+  - key: search
+    value: ''
+    disabled: true
+  - key: from
+    value: ''
+    disabled: true
+  - key: to
+    value: ''
+    disabled: true
+  - key: page
+    value: '1'
+  - key: limit
+    value: '20'
+  - key: sort
+    value: ''
+    disabled: true
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      const json = pm.response.json();
+      const items = json && json.data && (json.data.items || json.data.incidents || json.data);
+      if (Array.isArray(items) && items[0] && (items[0]._id || items[0].id)) pm.collectionVariables.set('incident_id', items[0]._id || items[0].id);

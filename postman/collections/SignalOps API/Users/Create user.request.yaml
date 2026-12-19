@@ -1,0 +1,28 @@
+$kind: http-request
+name: 'Create user'
+method: POST
+url: '{{base_url}}/users'
+order: 3000
+headers:
+  - key: 'Content-Type'
+    value: 'application/json'
+body:
+  type: json
+  content: |-
+    {
+      "name": "Jane Engineer",
+      "email": "jane@example.com",
+      "password": "ChangeMe#12345",
+      "role": "ENGINEER",
+      "jobTitle": "SRE",
+      "skills": [
+        "kubernetes",
+        "postgres"
+      ]
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      const json = pm.response.json();
+      if (json && json.data && (json.data._id || json.data.id)) pm.collectionVariables.set('user_id', json.data._id || json.data.id);

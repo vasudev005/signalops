@@ -1,0 +1,15 @@
+$kind: http-request
+name: 'Rotate service API key'
+method: POST
+url: '{{base_url}}/services/:id/rotate-key'
+order: 6000
+pathVariables:
+  - key: id
+    value: '{{service_id}}'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      const json = pm.response.json();
+      const key = json && json.data && (json.data.ingestKey || json.data.apiKey);
+      if (key) pm.collectionVariables.set('service_api_key', key);

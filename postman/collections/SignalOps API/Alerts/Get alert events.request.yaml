@@ -1,0 +1,8 @@
+$kind: http-request
+name: 'Get alert events'
+method: GET
+url: '{{base_url}}/alerts/:id/events'
+order: 5000
+pathVariables:
+  - key: id
+    value: '{{alert_id}}'

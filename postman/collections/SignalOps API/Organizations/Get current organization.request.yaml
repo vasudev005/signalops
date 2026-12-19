@@ -1,0 +1,5 @@
+$kind: http-request
+name: 'Get current organization'
+method: GET
+url: '{{base_url}}/organizations/current'
+order: 1000

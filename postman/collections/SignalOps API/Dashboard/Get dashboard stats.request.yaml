@@ -1,0 +1,5 @@
+$kind: http-request
+name: 'Get dashboard stats'
+method: GET
+url: '{{base_url}}/dashboard/stats'
+order: 1000

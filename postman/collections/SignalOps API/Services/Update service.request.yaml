@@ -1,0 +1,19 @@
+$kind: http-request
+name: 'Update service'
+method: PATCH
+url: '{{base_url}}/services/:id'
+order: 4000
+headers:
+  - key: 'Content-Type'
+    value: 'application/json'
+pathVariables:
+  - key: id
+    value: '{{service_id}}'
+body:
+  type: json
+  content: |-
+    {
+      "description": "Updated description",
+      "criticality": "CRITICAL",
+      "status": "ACTIVE"
+    }

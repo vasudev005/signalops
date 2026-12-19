@@ -1,0 +1,5 @@
+$kind: http-request
+name: 'Mark all notifications read'
+method: PATCH
+url: '{{base_url}}/notifications/read-all'
+order: 2000

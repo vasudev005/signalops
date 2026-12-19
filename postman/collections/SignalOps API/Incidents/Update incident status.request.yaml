@@ -1,0 +1,18 @@
+$kind: http-request
+name: 'Update incident status'
+method: PATCH
+url: '{{base_url}}/incidents/:id/status'
+order: 6000
+headers:
+  - key: 'Content-Type'
+    value: 'application/json'
+pathVariables:
+  - key: id
+    value: '{{incident_id}}'
+body:
+  type: json
+  content: |-
+    {
+      "status": "IN_PROGRESS",
+      "note": "Investigating root cause"
+    }

@@ -1,0 +1,5 @@
+$kind: http-request
+name: 'List activity logs'
+method: GET
+url: '{{base_url}}/activity-logs'
+order: 1000

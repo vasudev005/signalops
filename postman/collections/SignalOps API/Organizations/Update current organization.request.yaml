@@ -1,0 +1,19 @@
+$kind: http-request
+name: 'Update current organization'
+method: PATCH
+url: '{{base_url}}/organizations/current'
+order: 2000
+headers:
+  - key: 'Content-Type'
+    value: 'application/json'
+body:
+  type: json
+  content: |-
+    {
+      "name": "Acme Corp",
+      "settings": {
+        "deduplicationWindowMinutes": 15,
+        "correlationWindowMinutes": 60,
+        "defaultAckTimeoutMinutes": 15
+      }
+    }

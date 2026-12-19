@@ -1,0 +1,21 @@
+$kind: http-request
+name: 'Bootstrap first admin'
+method: POST
+url: '{{base_url}}/auth/bootstrap'
+order: 2000
+headers:
+  - key: 'Content-Type'
+    value: 'application/json'
+  - key: 'X-Bootstrap-Token'
+    value: ''
+    disabled: true
+body:
+  type: json
+  content: |-
+    {
+      "organizationName": "Acme Corp",
+      "organizationSlug": "acme",
+      "adminName": "Admin User",
+      "adminEmail": "admin@example.com",
+      "adminPassword": "ChangeMe#12345"
+    }

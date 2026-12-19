@@ -1,0 +1,33 @@
+$kind: collection
+name: SignalOps API
+description: |-
+  Incident and alert management API (Express + MongoDB). Auth uses an httpOnly session cookie plus a CSRF token.
+  Run Auth / Login first: it stores the CSRF token in the collection variable csrf_token, and a collection pre-request script sends it as X-CSRF-Token on state-changing requests.
+  Alert ingestion (POST /alerts/ingest) uses a per-service API key (X-Service-Key) instead of a user session.
+variables:
+  - key: base_url
+    value: 'http://localhost:5000/api/v1'
+  - key: csrf_token
+    value: ''
+  - key: service_api_key
+    value: ''
+  - key: user_id
+    value: ''
+  - key: service_id
+    value: ''
+  - key: alert_id
+    value: ''
+  - key: incident_id
+    value: ''
+  - key: policy_id
+    value: ''
+  - key: notification_id
+    value: ''
+scripts:
+  - type: 'http:beforeRequest'
+    language: text/javascript
+    code: |-
+      const csrf = pm.collectionVariables.get('csrf_token');
+      if (csrf && ['POST', 'PUT', 'PATCH', 'DELETE'].includes(pm.request.method)) {
+        pm.request.headers.upsert({ key: 'X-CSRF-Token', value: csrf });
+      }

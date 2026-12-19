@@ -1,0 +1,5 @@
+$kind: http-request
+name: 'Run escalation check'
+method: POST
+url: '{{base_url}}/escalations/check'
+order: 4000

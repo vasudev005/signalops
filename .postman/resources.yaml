@@ -1,0 +1,7 @@
+# Use this workspace to collaborate
+workspace:
+  id: 7bf6b546-3eb0-4082-a8b4-b817759f96ff
+
+localResources:
+  collections:
+    - ../docs/SignalOps.postman_collection.json

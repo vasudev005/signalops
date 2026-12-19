@@ -1,0 +1,17 @@
+$kind: http-request
+name: 'Acknowledge incident'
+method: PATCH
+url: '{{base_url}}/incidents/:id/acknowledge'
+order: 5000
+headers:
+  - key: 'Content-Type'
+    value: 'application/json'
+pathVariables:
+  - key: id
+    value: '{{incident_id}}'
+body:
+  type: json
+  content: |-
+    {
+      "note": "Looking into it"
+    }

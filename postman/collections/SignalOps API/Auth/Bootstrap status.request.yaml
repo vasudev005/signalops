@@ -1,0 +1,5 @@
+$kind: http-request
+name: 'Bootstrap status'
+method: GET
+url: '{{base_url}}/auth/bootstrap-status'
+order: 1000

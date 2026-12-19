@@ -1,0 +1,18 @@
+$kind: http-request
+name: 'Update escalation policy'
+method: PATCH
+url: '{{base_url}}/escalation-policies/:id'
+order: 3000
+headers:
+  - key: 'Content-Type'
+    value: 'application/json'
+pathVariables:
+  - key: id
+    value: '{{policy_id}}'
+body:
+  type: json
+  content: |-
+    {
+      "ackTimeoutMinutes": 20,
+      "isActive": true
+    }

@@ -1,0 +1,12 @@
+$kind: http-request
+name: 'List notifications'
+method: GET
+url: '{{base_url}}/notifications'
+order: 1000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      const json = pm.response.json();
+      const items = json && json.data && (json.data.items || json.data.notifications || json.data);
+      if (Array.isArray(items) && items[0] && (items[0]._id || items[0].id)) pm.collectionVariables.set('notification_id', items[0]._id || items[0].id);

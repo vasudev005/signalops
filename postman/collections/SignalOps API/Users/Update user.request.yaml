@@ -1,0 +1,23 @@
+$kind: http-request
+name: 'Update user'
+method: PATCH
+url: '{{base_url}}/users/:id'
+order: 5000
+headers:
+  - key: 'Content-Type'
+    value: 'application/json'
+pathVariables:
+  - key: id
+    value: '{{user_id}}'
+body:
+  type: json
+  content: |-
+    {
+      "name": "Jane Engineer",
+      "role": "MANAGER",
+      "status": "ACTIVE",
+      "jobTitle": "Lead SRE",
+      "skills": [
+        "kubernetes"
+      ]
+    }

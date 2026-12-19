@@ -1,0 +1,27 @@
+$kind: http-request
+name: 'Ingest alert (service API key)'
+method: POST
+url: '{{base_url}}/alerts/ingest'
+order: 1000
+headers:
+  - key: 'Content-Type'
+    value: 'application/json'
+  - key: 'X-Service-Key'
+    value: '{{service_api_key}}'
+body:
+  type: json
+  content: |-
+    {
+      "serviceId": "{{service_id}}",
+      "title": "High error rate on checkout",
+      "description": "5xx rate above 5%",
+      "source": "Prometheus",
+      "alertType": "ERROR_RATE",
+      "environment": "PRODUCTION",
+      "severity": "CRITICAL",
+      "sourceEventId": "evt-1001",
+      "occurredAt": "2026-12-18T11:00:00Z",
+      "metadata": {
+        "region": "us-east-1"
+      }
+    }
